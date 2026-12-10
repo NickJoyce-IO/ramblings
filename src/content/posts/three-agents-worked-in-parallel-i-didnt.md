@@ -3,6 +3,7 @@ title: "Three agents worked in parallel. I didn't."
 description: "I ran three coding agents at once on one codebase. The implementation ran in parallel. The planning before it and the review after it still ran through me."
 date: 2026-10-14
 kind: essay
+series: Building with agents
 checklist: passed
 ---
 

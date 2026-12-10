@@ -3,6 +3,7 @@ title: "AI is another layer of abstraction. That doesn't make engineers optional
 description: "There's real worry that software developers won't be needed for much longer. I think the job is moving up a level, not disappearing. But the analogy I lean on has a weak spot, and it changes what engineers, and the people who lead them, need to get good at."
 date: 2026-12-10
 kind: essay
+series: Leading through it
 draft: false
 checklist: passed
 ---
