@@ -4,6 +4,7 @@ description: "There's real worry that software developers won't be needed for mu
 date: 2026-12-10
 kind: essay
 draft: false
+checklist: passed
 ---
 
 Recently I've been talking to a lot of people about what AI means for software developers. Some of them are engineers, some lead engineering teams, and some are just watching from the outside. The same worry comes up again and again: are developers still going to be needed?
