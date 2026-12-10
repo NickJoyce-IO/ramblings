@@ -1,6 +1,9 @@
 // Used as the default page description and the RSS feed description.
 export const siteDescription = 'Notes on leading technology teams as AI changes how software gets built.';
 
+// Shown as the author in link previews (LinkedIn reads <meta name="author">).
+export const author = 'Nick Joyce';
+
 // Umami Cloud analytics. The website ID is public (it ships in the page
 // source), so it lives here rather than in a secret. An empty string turns
 // analytics off.
