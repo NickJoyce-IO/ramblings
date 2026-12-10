@@ -1,7 +1,7 @@
 ---
 import PostList from '../components/PostList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { linkHref, linkLabels, links } from '../config';
+import { linkHref, linkLabels, links, siteDescription } from '../config';
 import { getPosts } from '../lib/posts';
 
 const latest = (await getPosts()).slice(0, 5);
@@ -13,9 +13,7 @@ const elsewhere = (Object.keys(links) as (keyof typeof links)[])
 
 <BaseLayout>
 	<h1>Ramblings</h1>
-	<p class="lede">
-		Notes on AI-assisted development and technology leadership, and on learning to code with agents again.
-	</p>
+	<p class="lede">{siteDescription}</p>
 
 	<section class="intro" aria-labelledby="about-heading">
 		<h2 id="about-heading">About</h2>
