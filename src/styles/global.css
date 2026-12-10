@@ -427,3 +427,38 @@ article > header h1 {
 	border: 0;
 	border-top: 1px solid var(--rule);
 }
+
+/* ---------- After a post ---------- */
+article > header .lede {
+	margin: 0 0 2.5rem;
+	color: var(--text-muted);
+}
+
+.more-posts {
+	margin-top: 4rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--rule);
+}
+
+.more-posts > h2 {
+	margin: 0 0 1rem;
+	color: var(--text-muted);
+	font-family: var(--font-ui);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.more-posts .post-list h3 {
+	font-size: 1.2rem;
+}
+
+/* ---------- Page transitions ----------
+   Same-site navigations cross-fade instead of flashing. Pure CSS: browsers
+   without support navigate as before, and it is off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}

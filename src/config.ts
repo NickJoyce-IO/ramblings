@@ -1,3 +1,6 @@
+// Used as the default page description and the RSS feed description.
+export const siteDescription = 'Notes on leading technology teams as AI changes how software gets built.';
+
 // Umami Cloud analytics. The website ID is public (it ships in the page
 // source), so it lives here rather than in a secret. An empty string turns
 // analytics off.

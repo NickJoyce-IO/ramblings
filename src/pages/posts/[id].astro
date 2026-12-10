@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import PostList from '../../components/PostList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
 	formatDate,
@@ -12,19 +13,22 @@ import {
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
-	return posts.map((post) => ({
-		params: { id: post.id },
-		props: { post, series: getSeriesPosition(post, posts) },
-	}));
+	return posts.map((post) => {
+		const series = getSeriesPosition(post, posts);
+		// The newest other Posts, skipping any the series navigation already links to.
+		const skip = new Set([post.id, series?.previous?.id, series?.next?.id]);
+		const more = posts.filter((p) => !skip.has(p.id)).slice(0, 3);
+		return { params: { id: post.id }, props: { post, series, more } };
+	});
 }
 
-const { post, series } = Astro.props;
+const { post, series, more } = Astro.props;
 const { Content } = await render(post);
 const { title, description, kind, date, draft } = post.data;
 const minutes = readingTime(post.body ?? '');
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} published={date}>
 	<article>
 		<header>
 			<p class="meta">
@@ -40,6 +44,7 @@ const minutes = readingTime(post.body ?? '');
 				)
 			}
 			<h1>{title}</h1>
+			<p class="lede">{description}</p>
 		</header>
 		<div class="prose">
 			<Content />
@@ -67,4 +72,15 @@ const minutes = readingTime(post.body ?? '');
 			)
 		}
 	</article>
+	<section class="more-posts" aria-label="More posts">
+		{
+			more.length > 0 && (
+				<>
+					<h2>More posts</h2>
+					<PostList posts={more} headingLevel="h3" />
+				</>
+			)
+		}
+		<p><a href="/posts/">All posts</a></p>
+	</section>
 </BaseLayout>
