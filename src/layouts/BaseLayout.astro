@@ -2,20 +2,21 @@
 import '@fontsource-variable/source-serif-4/wght.css';
 import '@fontsource-variable/source-serif-4/wght-italic.css';
 import '../styles/global.css';
-import { umami } from '../config';
+import { siteDescription, umami } from '../config';
 
 interface Props {
 	title?: string;
 	description?: string;
+	// Set for a Post, so link previews show it as an article with its date.
+	published?: Date;
 }
 
-const {
-	title,
-	description = 'Notes on AI-assisted development and technology leadership, and on learning to code with agents again.',
-} = Astro.props;
+const { title, description = siteDescription, published } = Astro.props;
 
 const pageTitle = title ? `${title} | Ramblings` : 'Ramblings';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// One shared preview image for now. Platforms need PNG or JPEG, not SVG.
+const ogImage = new URL('/og-default.png', Astro.site);
 
 const path = Astro.url.pathname;
 const inPosts = path.startsWith('/posts/') || path.startsWith('/series/');
@@ -38,6 +39,21 @@ const analytics = import.meta.env.PROD && umami.websiteId.trim() !== '';
 		<link rel="canonical" href={canonical} />
 		<title>{pageTitle}</title>
 		<meta name="description" content={description} />
+		<link rel="alternate" type="application/rss+xml" title="Ramblings" href="/rss.xml" />
+
+		<!-- Link previews (LinkedIn, Slack, Bluesky, X and others) -->
+		<meta property="og:site_name" content="Ramblings" />
+		<meta property="og:locale" content="en_GB" />
+		<meta property="og:type" content={published ? 'article' : 'website'} />
+		<meta property="og:title" content={title ?? 'Ramblings'} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Ramblings" />
+		{published && <meta property="article:published_time" content={published.toISOString()} />}
+		<meta name="twitter:card" content="summary_large_image" />
 		{
 			analytics && (
 				<script
@@ -63,7 +79,7 @@ const analytics = import.meta.env.PROD && umami.websiteId.trim() !== '';
 			<slot />
 		</main>
 		<footer class="site-footer">
-			<p>Views are my own. <a href="/how-this-is-made/">How this is made</a></p>
+			<p>Views are my own. <a href="/how-this-is-made/">How this is made</a> · <a href="/rss.xml">RSS</a></p>
 		</footer>
 	</body>
 </html>

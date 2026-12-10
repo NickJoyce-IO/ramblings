@@ -1,6 +1,6 @@
 # Ramblings
 
-A personal blog on applying AI-assisted development inside UK Government constraints, and a place to get hands-on with code again. Built with [Astro](https://astro.build), deployed to GitHub Pages.
+A personal blog: notes on leading technology teams as AI changes how software gets built. Built with [Astro](https://astro.build), deployed to GitHub Pages.
 
 Views are my own. See `CONTEXT.md` for the language used in this project and `docs/adr/` for the decisions behind it.
 
