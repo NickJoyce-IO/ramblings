@@ -17,11 +17,11 @@ A Post not yet ready to publish. A Draft is never shown on the live site.
 _Avoid_: WIP, unpublished, hidden
 
 **Essay**:
-A Post giving an opinion or argument about AI-assisted delivery in government.
+A Post giving an opinion or argument about leading technology teams as AI changes how software gets built.
 _Avoid_: opinion piece, long-form
 
 **Build Log**:
-A Post recording how Ramblings itself is being built with agents, including decisions and mistakes.
+A Post recording a hands-on build with agents (Ramblings itself, or a side project), including decisions and mistakes.
 _Avoid_: devlog, diary, tutorial
 
 **Note**:
@@ -29,7 +29,10 @@ A short Post capturing one small learning.
 _Avoid_: snippet, micro-post, tip
 
 **Series**:
-A named, ordered group of Posts on one theme (for example the Build Log posts).
+A named, ordered group of Posts on one theme. The Series are:
+- **Building with agents**: hands-on experiments with agents.
+- **Leading through it**: organisation, strategy and the leader's own job.
+- **Growing engineers**: apprentices and the junior pipeline.
 _Avoid_: category, collection, tag
 
 **Publishing Checklist**:
@@ -43,4 +46,5 @@ _Avoid_: AI disclaimer, about page
 ## Relationships
 
 - A Post is an Essay, a Build Log, or a Note, and may belong to one Series.
+- Kind and Series are independent: a Series can mix Essays, Build Logs and Notes.
 - No Post is published without passing the Publishing Checklist.
