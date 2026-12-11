@@ -1,11 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://ramblings.nickjoyce.io',
+	// Builds sitemap-index.xml from every built page. Drafts are never built in
+	// production, so they never appear in it.
+	integrations: [sitemap()],
 	markdown: {
 		// The unified (remark/rehype) pipeline, so the rehype plugin below works.
 		// Astro 7's default processor is Satteri, which has a different plugin API.
