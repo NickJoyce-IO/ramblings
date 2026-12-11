@@ -20,6 +20,44 @@ const ogImage = new URL('/og-default.png', Astro.site);
 // Open Graph wants a profile URL for article:author, so use LinkedIn when it is set.
 const authorProfile = linkHref('linkedin');
 
+// Structured data (schema.org JSON-LD), so search engines and AI tools can tell
+// what a page is and who wrote it. Built only from data the page already shows.
+const home = new URL('/', Astro.site).href;
+const person = {
+	'@type': 'Person',
+	name: author,
+	url: home,
+	sameAs: [linkHref('linkedin'), linkHref('github')].filter(Boolean),
+};
+const structuredData = published
+	? {
+			'@context': 'https://schema.org',
+			'@type': 'BlogPosting',
+			headline: title,
+			description,
+			datePublished: published.toISOString(),
+			url: canonical.href,
+			mainEntityOfPage: canonical.href,
+			image: ogImage.href,
+			inLanguage: 'en-GB',
+			author: person,
+			publisher: person,
+			isPartOf: { '@type': 'Blog', name: 'Ramblings', url: home },
+		}
+	: Astro.url.pathname === '/'
+		? {
+				'@context': 'https://schema.org',
+				'@type': 'WebSite',
+				name: 'Ramblings',
+				description,
+				url: home,
+				inLanguage: 'en-GB',
+				author: person,
+			}
+		: undefined;
+// Escape "<" so no value can ever close the script tag early.
+const structuredDataJson = structuredData && JSON.stringify(structuredData).replace(/</g, '\\u003c');
+
 const path = Astro.url.pathname;
 const inPosts = path.startsWith('/posts/') || path.startsWith('/series/');
 
@@ -44,6 +82,8 @@ const analytics = import.meta.env.PROD && umami.websiteId.trim() !== '';
 		<title>{pageTitle}</title>
 		<meta name="description" content={description} />
 		<link rel="alternate" type="application/rss+xml" title="Ramblings" href="/rss.xml" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		{structuredDataJson && <script is:inline type="application/ld+json" set:html={structuredDataJson} />}
 
 		<!-- Link previews (LinkedIn, Slack, Bluesky, X and others) -->
 		<meta property="og:site_name" content="Ramblings" />

@@ -1,0 +1,6 @@
+# Every crawler is welcome, including AI crawlers (GPTBot, ClaudeBot and
+# others): being read and cited by AI tools is a deliberate choice.
+User-agent: *
+Allow: /
+
+Sitemap: https://ramblings.nickjoyce.io/sitemap-index.xml
