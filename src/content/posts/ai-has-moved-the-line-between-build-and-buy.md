@@ -4,7 +4,8 @@ description: "There's a lot of talk that agentic development means the end of Sa
 date: 2026-12-13
 kind: essay
 series: Leading through it
-draft: true
+draft: false
+checklist: passed
 ---
 
 There's a lot of talk at the moment that SaaS is finished. The latest round, the ["SaaS-pocalypse"](https://www.linkedin.com/posts/keithrichman_a-databricks-employee-says-the-saas-pocalypse-share-7537218528488083456-VFxu/), was sparked by someone at Databricks saying their customers are using agentic development to build the apps they need, rather than buying them. At the same time, some of the biggest SaaS vendors are starting to charge for the AI their customers use, on top of the licences they already pay for.
