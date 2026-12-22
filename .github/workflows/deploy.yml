@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Runs npm install and dependency install scripts, so it gets read-only
+  # Runs npm install and the build (dependency code), so it gets read-only
   # access and cannot deploy or mint an OIDC token.
   build:
     runs-on: ubuntu-latest
@@ -25,9 +25,20 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
+      # Plain build steps instead of withastro/action, so the deploy pipeline
+      # only uses GitHub-owned actions (and matches ci.yml).
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/
 
   # Runs no project code; only this job can publish to Pages.
   deploy:
