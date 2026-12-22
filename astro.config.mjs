@@ -7,6 +7,36 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://ramblings.nickjoyce.io',
+	// Content-Security-Policy, emitted by Astro as a <meta http-equiv> tag in
+	// production builds (GitHub Pages can't set response headers). Astro adds
+	// hashes for its own inline scripts and styles. Everything else must come
+	// from this site, except analytics page views sent to Umami's gateway.
+	security: {
+		csp: {
+			directives: [
+				"default-src 'self'",
+				"img-src 'self' data:",
+				"font-src 'self'",
+				"connect-src 'self' https://gateway.umami.is",
+				"object-src 'none'",
+				"base-uri 'self'",
+				"form-action 'none'",
+				'upgrade-insecure-requests',
+			],
+			scriptDirective: {
+				// The self-hosted Umami tracker in public/scripts/.
+				resources: ["'self'"],
+			},
+			styleDirective: {
+				resources: [
+					"'self'",
+					// Shiki code highlighting uses style="" attributes; hashes can't
+					// cover those, so allow inline styles on attributes only.
+					{ resource: "'unsafe-inline'", kind: 'attribute' },
+				],
+			},
+		},
+	},
 	// Builds sitemap-index.xml from every built page. Drafts are never built in
 	// production, so they never appear in it.
 	integrations: [sitemap()],

@@ -70,6 +70,7 @@ const analytics = import.meta.env.PROD && umami.websiteId.trim() !== '';
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="referrer" content="strict-origin-when-cross-origin" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="color-scheme" content="light dark" />
 		<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)" />
@@ -100,17 +101,6 @@ const analytics = import.meta.env.PROD && umami.websiteId.trim() !== '';
 		{published && <meta property="article:published_time" content={published.toISOString()} />}
 		{published && authorProfile && <meta property="article:author" content={authorProfile} />}
 		<meta name="twitter:card" content="summary_large_image" />
-		{
-			analytics && (
-				<script
-					is:inline
-					defer
-					src="https://cloud.umami.is/script.js"
-					data-website-id={umami.websiteId}
-					data-domains={umami.domain}
-				/>
-			)
-		}
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>
@@ -127,5 +117,21 @@ const analytics = import.meta.env.PROD && umami.websiteId.trim() !== '';
 		<footer class="site-footer">
 			<p>Views are my own. <a href="/how-this-is-made/">How this is made</a> · <a href="/rss.xml">RSS</a></p>
 		</footer>
+		{
+			analytics && (
+				// Self-hosted copy of https://cloud.umami.is/script.js, so no
+				// third-party code runs here. It sits at the end of <body>, after the
+				// CSP <meta> Astro adds to <head>, so that policy governs it.
+				// To refresh it, download that URL over public/scripts/umami.js
+				// (keep the header comment) and redeploy.
+				<script
+					is:inline
+					defer
+					src="/scripts/umami.js"
+					data-website-id={umami.websiteId}
+					data-domains={umami.domain}
+				/>
+			)
+		}
 	</body>
 </html>
