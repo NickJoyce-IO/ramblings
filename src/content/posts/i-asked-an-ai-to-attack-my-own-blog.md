@@ -4,7 +4,8 @@ description: "Attackers are using AI to find familiar weaknesses faster. I'm not
 kind: build-log
 series: Building with agents
 date: 2026-12-27
-draft: true
+draft: false
+checklist: passed
 ---
 
 In November the UK's National Cyber Security Centre reported a [marked rise in AI-assisted attacks](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks). Attackers are using AI agents to drive ordinary hacking tools, many of them originally built for legitimate security testing. What they're going after isn't new. It's the familiar stuff: passwords and keys left in code, badly configured systems, weak logins. The threat has changed in speed, not in kind.
